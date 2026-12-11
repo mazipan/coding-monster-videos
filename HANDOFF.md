@@ -11,6 +11,8 @@ Build the production pipeline for **The Coding Monster**, a faceless short-video
 | Source of truth | Git repo on Irfan's **personal** GitHub account (not a Wego org repo) |
 | Video engine | **Remotion** (React). Free license for individuals. |
 | Voice | **edge-tts** (Python, `pip install edge-tts`) as the initial engine |
+| Language | **Bahasa Indonesia** for narration, captions and on-screen text. Code keywords stay as-is; variable names and comments in code samples may be Indonesian when that reads more naturally. |
+| Voice candidates | `id-ID-ArdiNeural` (male) or `id-ID-GadisNeural` (female) — audition both, then lock one |
 | Format | 1080×1920 vertical, 30 fps, 30–60 s per episode |
 | Rendered video | Not committed to Git. `out/` is gitignored; MP4 delivered as a GitHub Actions artifact (later: Drive or Releases) |
 | Publishing | Manual, by Irfan |
@@ -47,9 +49,9 @@ coding-monster/
 ---
 id: 001
 slug: variables
-title: "Variables are just labeled boxes"
+title: "Variabel itu cuma kotak berlabel"
 duration_target: 45s
-voice: en-US-AndrewNeural
+voice: id-ID-ArdiNeural
 ---
 ## Hook (0–2 s)
 Narration: ...
@@ -60,7 +62,7 @@ Narration: ...
 Visual: ...
 Code:
 ```js
-let snack = "cookie";
+let camilan = "kue";
 ```
 
 ## Outro / CTA
@@ -85,8 +87,12 @@ Narration: ...
 - [ ] Short README: how to add an episode, how to swap the TTS engine
 
 ## Open questions for Irfan
-1. Narration language: English, Bahasa Indonesia, or both?
-2. Voice: which edge-tts voice? (Audition 3–4 before locking — it becomes the channel's identity.)
-3. Pilot topic and target audience (absolute beginners vs. junior devs)?
-4. Visual style: colors and the monster's personality.
-5. Background music: none for the pilot, or a royalty-free track?
+1. Voice: Ardi (male) or Gadis (female)? Audition both before locking — it becomes the channel's identity.
+2. Pilot topic and target audience (absolute beginners vs. junior devs)?
+3. Visual style: colors and the monster's personality.
+4. Background music: none for the pilot, or a royalty-free track?
+
+## Notes for Indonesian narration
+- Write narration in casual spoken Indonesian (aku/kamu, "nah", "gampang kan?"), not textbook formal — it suits the fun tone.
+- Tech terms (variable, function, loop, bug) can stay in English where Indonesian devs actually say them that way; check the TTS pronounces them acceptably and respell phonetically in the narration if not.
+- Indonesian sentences run longer than English; keep each caption to ~5 words so it fits the vertical frame.
